@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="text-align: center;">
+    <h1 style="color: var(--primary); font-size: 2.5rem;">Global Training Encyclopedia</h1>
+    <p style="color: #888; margin-bottom: 30px;">From Golden Era to Modern Science-Based Splits</p>
+    
+    <input type="text" id="sysInput" onkeyup="searchSys()" placeholder="Search System (e.g. Hybrid, PPL, Arnold, Bro Split)..." 
+           style="width: 100%; max-width: 600px; padding: 15px; background: #1e293b; color: white; border: 2px solid var(--primary); border-radius: 30px; margin-bottom: 40px; outline: none;">
+    
+    <div id="sysList" class="grid">
+        <div class="card sys-card" data-name="PPL x Upper Lower Hybrid">
+            <h2 style="color:var(--accent)">PPL x Upper Lower</h2>
+            <p><strong>Type:</strong> High Volume Hybrid (5 Days)</p>
+            <ul style="text-align: left; font-size: 0.9rem; color: #ccc;">
+                <li>Day 1: Upper Body (Power)</li>
+                <li>Day 2: Lower Body (Power)</li>
+                <li>Day 3: Rest</li>
+                <li>Day 4: Push (Hypertrophy)</li>
+                <li>Day 5: Pull (Hypertrophy)</li>
+                <li>Day 6: Legs (Hypertrophy)</li>
+            </ul>
+        </div>
+
+        <div class="card sys-card" data-name="PHUL">
+            <h2 style="color:var(--accent)">PHUL System</h2>
+            <p><strong>Type:</strong> Power Hypertrophy Upper Lower</p>
+            <p>Splits training into 2 power days and 2 hypertrophy days for maximum strength and size.</p>
+        </div>
+
+        <div class="card sys-card" data-name="Arnold Split">
+            <h2 style="color:var(--accent)">Arnold Split (Golden Era)</h2>
+            <p><strong>Type:</strong> Classic High Frequency</p>
+            <p>Day 1: Chest & Back | Day 2: Shoulders & Arms | Day 3: Legs. Repeated twice a week.</p>
+        </div>
+
+        <div class="card sys-card" data-name="Bro Split">
+            <h2 style="color:var(--accent)">The Bro Split</h2>
+            <p><strong>Type:</strong> Traditional Bodybuilding</p>
+            <p>Focuses on one muscle group per session (Chest Day, Back Day, etc.). Classic 5-day split.</p>
+        </div>
+
+        <div class="card sys-card" data-name="PPL">
+            <h2 style="color:var(--accent)">Push Pull Legs (Standard)</h2>
+            <p><strong>Type:</strong> Science-Based Frequency</p>
+            <p>The most popular modern split. Trains every muscle twice a week (6 days total).</p>
+        </div>
+
+        <div class="card sys-card" data-name="Full Body">
+            <h2 style="color:var(--accent)">Full Body Split</h2>
+            <p><strong>Type:</strong> Efficiency Split</p>
+            <p>The oldest system in history. Used by Steve Reeves and Silver Era legends.</p>
+        </div>
+
+        <div class="card sys-card" data-name="Upper Lower">
+            <h2 style="color:var(--accent)">Upper / Lower Split</h2>
+            <p><strong>Type:</strong> Balanced Frequency</p>
+            <p>Great for intermediates. 4 days a week, hitting muscles every 3-4 days.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function searchSys() {
+    let input = document.getElementById('sysInput').value.toUpperCase();
+    let cards = document.getElementsByClassName('sys-card');
+    for (let i = 0; i < cards.length; i++) {
+        let name = cards[i].getAttribute('data-name').toUpperCase();
+        if (name.includes(input)) {
+            cards[i].style.display = "";
+            cards[i].style.animation = "fadeIn 0.5s";
+        } else {
+            cards[i].style.display = "none";
+        }
+    }
+}
+</script>
+
+<style>
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.sys-card ul { list-style: none; padding: 0; margin-top: 10px; }
+.sys-card li { margin-bottom: 5px; border-bottom: 1px solid #334155; padding-bottom: 3px; }
+</style>
+{% endblock %}

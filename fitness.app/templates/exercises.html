@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="text-align: center;">
+    <h1 style="color: var(--primary);">{{ location }} Training Plan</h1>
+    
+    <div style="margin: 20px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+        <a href="/exercises/{{ location }}?muscle=Chest" class="filter-btn">Chest</a>
+        <a href="/exercises/{{ location }}?muscle=Back" class="filter-btn">Back</a>
+        <a href="/exercises/{{ location }}?muscle=Shoulders" class="filter-btn">Shoulders</a>
+        <a href="/exercises/{{ location }}?muscle=Legs" class="filter-btn">Legs</a>
+        <a href="/exercises/{{ location }}?muscle=Arms" class="filter-btn">Arms</a>
+        <a href="/exercises/{{ location }}" class="filter-btn" style="background: var(--accent); color: black;">All</a>
+    </div>
+
+    <div class="grid">
+        {% for item in items %}
+        <div class="card exercise-card">
+            <h3 style="color: var(--primary);">{{ item.name }}</h3>
+            <p style="font-size: 0.8rem; color: #888;">Target: {{ item.muscle }}</p>
+            
+            <div class="video-container">
+                <iframe src="{{ item.video_url }}" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+        {% else %}
+        <p style="grid-column: 1/-1;">No exercises found for this muscle group. Try another one!</p>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .filter-btn {
+        padding: 10px 20px;
+        background: var(--card);
+        color: white;
+        text-decoration: none;
+        border-radius: 20px;
+        border: 1px solid var(--primary);
+        transition: 0.3s;
+    }
+    .filter-btn:hover { background: var(--primary); color: var(--dark); transform: scale(1.1); }
+    
+    .exercise-card { padding: 15px !important; }
+    
+    .video-container {
+        position: relative;
+        padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+        height: 0;
+        overflow: hidden;
+        border-radius: 10px;
+        margin-top: 15px;
+    }
+    .video-container iframe {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+    }
+</style>
+{% endblock %}

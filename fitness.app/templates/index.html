@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 style="text-align:center; font-size: 3rem; margin-bottom: 50px;">FITNESS <span style="color:var(--primary)">PRO</span></h1>
+
+<div class="grid">
+    <a href="/calculator" class="card">
+        <div style="font-size: 3rem;">🔥</div>
+        <h2>Nutrition</h2>
+        <p>Calories & Protein Calculator</p>
+    </a>
+    
+    <a href="/exercises/Gym" class="card">
+        <div style="font-size: 3rem;">🏋️‍♂️</div>
+        <h2>Gym</h2>
+        <p>Professional Weight Training</p>
+    </a>
+    
+    <a href="/exercises/Home" class="card">
+        <div style="font-size: 3rem;">🏠</div>
+        <h2>Home</h2>
+        <p>No Equipment Workouts</p>
+    </a>
+
+    <a href="/systems" class="card">
+        <div style="font-size: 3rem;">🌐</div>
+        <h2>Systems</h2>
+        <p>Global Training Splits</p>
+    </a>
+</div>
+{% endblock %}

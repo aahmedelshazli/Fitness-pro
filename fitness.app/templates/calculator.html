@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 600px; margin: auto; text-align: center;">
+    <h1>Nutrition Calculator</h1>
+    <div class="card">
+        <input type="number" id="weight" placeholder="Weight (kg)" style="width: 80%;">
+        <input type="number" id="height" placeholder="Height (cm)" style="width: 80%;">
+        <input type="number" id="age" placeholder="Age" style="width: 80%;">
+        <br>
+        <button onclick="calculateFitness()" style="width: 85%; margin-top: 20px;">Calculate Now</button>
+        
+        <div id="result" style="display:none; margin-top: 30px; border-top: 1px solid #444; padding-top: 20px;">
+            <h2 style="color: var(--accent);">Your Daily Needs:</h2>
+            <p>Calories: <span id="calVal" style="font-weight: bold; color: var(--primary);"></span> kcal</p>
+            <p>Protein: <span id="protVal" style="font-weight: bold; color: var(--primary);"></span> grams</p>
+        </div>
+    </div>
+    <a href="/" style="display: block; margin-top: 20px; color: #888;">Back to Dashboard</a>
+</div>
+
+<script>
+function calculateFitness() {
+    const w = document.getElementById('weight').value;
+    const h = document.getElementById('height').value;
+    const a = document.getElementById('age').value;
+
+    if(w && h && a) {
+        // Mifflin-St Jeor Equation
+        const bmr = (10 * w) + (6.25 * h) - (5 * a) + 5;
+        const calories = Math.round(bmr * 1.55); // Moderate activity
+        const protein = Math.round(w * 2); // 2g per kg
+
+        document.getElementById('calVal').innerText = calories;
+        document.getElementById('protVal').innerText = protein;
+        document.getElementById('result').style.display = 'block';
+    } else {
+        alert("Please fill all fields!");
+    }
+}
+</script>
+{% endblock %}
